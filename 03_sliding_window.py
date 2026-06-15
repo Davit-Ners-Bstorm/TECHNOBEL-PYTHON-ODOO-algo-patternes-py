@@ -22,6 +22,9 @@ Fenêtre variable : la taille grandit ou rétrécit selon une condition.
 """
 
 
+from typing import List
+
+
 def max_sum_of_three(numbers: list[int]) -> int:
     """Exemple simple : trouver la plus grande somme de 3 nombres consécutifs."""
     if len(numbers) < 3:
@@ -88,6 +91,32 @@ def longest_substring_without_repeating(text: str) -> int:
         best_length = max(best_length, current_length)
 
     return best_length
+
+class Solution:
+    def maximumSubarraySum(self, nums: List[int], k: int) -> int:
+        current_sum = 0
+        max_sum = 0
+        count = {}
+        left = 0
+
+        for right in range(len(nums)):
+            current_sum += nums[right]
+            count[nums[right]] = count.get(nums[right], 0) + 1
+
+            if right - left + 1 > k:
+                current_sum -= nums[left]
+                count[nums[left]] -= 1
+
+                if count[nums[left]] == 0:
+                    del count[nums[left]]
+
+                left +=1
+            if right - left + 1 > k and len(count) == k:
+                max_sum = max(max_sum, current_sum)
+            
+            
+        return max_sum
+        
 
 
 if __name__ == "__main__":

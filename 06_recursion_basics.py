@@ -54,6 +54,11 @@ def factorial_with_trace(number: int, depth: int = 0) -> int:
     print(f"{indent}retour factorial({number}) -> {result}")
     return result
 
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
 
 if __name__ == "__main__":
     print("Countdown")
